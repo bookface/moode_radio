@@ -795,6 +795,7 @@ class MyBorderLessWindow(BorderLessWindow):
     def stationSelected(self):
         plsname = self.stationView.name # get name from stationView.py
         self.loadPlsFile(plsname)
+        self.setLogoImage()
 
     # set a flag indicating the list is not showing and preserve the
     # currently selected row
