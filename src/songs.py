@@ -138,6 +138,9 @@ class DirectoryTreeApp(QMainWindow):
         self.addAction('Cancel',popup,self.cancel)
         popup.exec(point)
 
+    def cancel(self):
+        pass
+    
     # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
     def rightMouseSelect(self):
         # Enable custom context menus on the view

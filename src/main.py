@@ -698,9 +698,22 @@ class MyBorderLessWindow(BorderLessWindow):
         self.addAction('Crop Playlist',popup,self.crop)
         self.addAction('Toggle Scroll',popup,self.toggleLabelScroll)
         self.addAction('Toggle Overlays',popup,self.toggleOverlays)
+        self.addAction('Song List',popup,self.songs)
         self.addAction('Exit',popup,self.close)
         popup.exec(point)
 
+    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+    def songs(self):
+        python = 'python3'
+        if os.name == 'nt':
+            python = 'pythonw'
+        try:
+            process = subprocess.Popen([python,
+                                        'songs.py'])
+        except:
+            pass
+
+        
     # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
     # The label that displays the current playing song was clicked. 
     # Map the position to the parent widget and update the display with
