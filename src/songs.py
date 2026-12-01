@@ -25,9 +25,16 @@ from buildTree import buildTree,createTree
 
 # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
 # set the root of the music directory on moode.local
-ROOT_DIR='easystore'
+#
+# This uses the mpc "ls" command to get a list of music files.
+# It lists the files in the mpc music directory, set via the moode library
+# configuration. This is not a file system 'ls' command.
 
-# set the MPC program
+ROOT_DIR='readyshare'
+
+# set the MPC program. On Windows it will have to be manually installed
+# someplace.
+
 MPC = '/usr/bin/mpc'
 if os.name == 'nt':
     from subprocess import CREATE_NO_WINDOW
@@ -58,7 +65,7 @@ class DirectoryTreeApp(QMainWindow):
             else:
                 subprocess.run(proc,shell=True,timeout = 3)
         except subprocess.TimeoutExpired:
-            print(f"MPC Error, check URL:{self.url}")
+            self.showAlert(f"MPC Error, check URL:{self.url}")
         
     # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
     # process the list (proc)
@@ -72,7 +79,7 @@ class DirectoryTreeApp(QMainWindow):
             process.wait(timeout=2)
             result=process.stdout.readlines()
         except: # subprocess.TimeoutExpired:
-            print(f"Error In Communication, check URL")
+            self.showAlert(f"Error In Communication, check URL")
 
         # change from binary to text, remove the \n
         clean_list = [item.decode('utf-8').rstrip() for item in result]
@@ -91,7 +98,7 @@ class DirectoryTreeApp(QMainWindow):
             process.wait(timeout=2)
             result=process.stdout.readlines()
         except: # subprocess.TimeoutExpired:
-            print(f"Error In Communication, check URL")
+            self.showAlert(f"Error In Communication, check URL")
 
         # change from binary to text, remove the \n
         clean_list = [item.decode('utf-8').rstrip() for item in result]

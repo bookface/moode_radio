@@ -43,6 +43,9 @@
 # logoRect       = station image if radio-logos exist
 #
 # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+import sys
+sys.dont_write_bytecode = True
+
 import os
 
 # Looks like subprocess is not very portable
@@ -345,7 +348,16 @@ class MyBorderLessWindow(BorderLessWindow):
         # get the current image using REST
         json_string = self.rest('get_currentsong')
         data = self.parse_json(json_string)
-        url = data['coverurl']
+
+        # sometimes get_currentsong returns bad data, so dont assume
+        # coverurl is valid
+        
+        try:
+            url = data['coverurl']
+        except:
+            self.showAlert('Invalid coverurl recevied from moode')
+            return
+
         import urllib.request
         url = f"{URL_FOR_MOODEVIEW}/{url}"
 
