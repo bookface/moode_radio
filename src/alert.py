@@ -1,8 +1,5 @@
 #-*- coding: utf-8 -*-
 # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-# TPS Server has a alert message display, but this class is used
-# to indicate that the Server is not running or there is a problem
-# communicating with it
 
 from PySide6.QtCore import Qt,QTimer
 from PySide6.QtWidgets import  QDialog, QWidget, QLabel,QVBoxLayout
